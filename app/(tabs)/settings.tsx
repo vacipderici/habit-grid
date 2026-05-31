@@ -7,24 +7,24 @@ export default function SettingsScreen() {
   return (
     <SafeAreaView style={styles.safe} edges={["top", "left", "right"]}>
       <View style={styles.header}>
-        <Text style={styles.title}>Settings</Text>
+        <Text style={styles.title}>Ayarlar</Text>
       </View>
       <View style={styles.body}>
-        <Text style={styles.soon}>Coming soon</Text>
+        <Text style={styles.soon}>Yakında geliyor</Text>
       </View>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: Colors.bg },
+  safe:   { flex: 1, backgroundColor: Colors.bg },
   header: {
     paddingHorizontal: Spacing.lg,
-    paddingVertical: Spacing.md,
+    paddingVertical:   Spacing.md,
     borderBottomWidth: 1,
     borderBottomColor: Colors.border,
   },
   title: { fontSize: FontSize.xl, fontWeight: "700", color: Colors.black },
-  body: { flex: 1, alignItems: "center", justifyContent: "center" },
-  soon: { fontSize: FontSize.md, color: Colors.gray400 },
+  body:  { flex: 1, alignItems: "center", justifyContent: "center" },
+  soon:  { fontSize: FontSize.md, color: Colors.gray400 },
 });

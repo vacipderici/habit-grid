@@ -7,16 +7,20 @@ import { checkKey, todayKey } from "../utils/dateUtils";
 // ── Mock seed ───────────────────────────────────────────────────────────────
 
 const MOCK_PEOPLE: Person[] = [
-  { id: "p1", name: "Alice", createdAt: "2026-05-01" },
-  { id: "p2", name: "Bob",   createdAt: "2026-05-01" },
+  { id: "p1", name: "Ahmet", createdAt: "2026-05-01" },
+  { id: "p2", name: "Ayşe",  createdAt: "2026-05-01" },
 ];
 
 const MOCK_GOALS: Goal[] = [
-  { id: "g1", personId: "p1", title: "Morning run",   sortOrder: 0, createdAt: "2026-05-01" },
-  { id: "g2", personId: "p1", title: "Read 30 min",   sortOrder: 1, createdAt: "2026-05-01" },
-  { id: "g3", personId: "p1", title: "No sugar",      sortOrder: 2, createdAt: "2026-05-01" },
-  { id: "g4", personId: "p2", title: "Meditate",      sortOrder: 0, createdAt: "2026-05-01" },
-  { id: "g5", personId: "p2", title: "Cold shower",   sortOrder: 1, createdAt: "2026-05-01" },
+  { id: "g1", personId: "p1", title: "Günde 30 dk kitap oku", sortOrder: 0, createdAt: "2026-05-01" },
+  { id: "g2", personId: "p1", title: "Kur'an oku",            sortOrder: 1, createdAt: "2026-05-01" },
+  { id: "g3", personId: "p1", title: "Tefsir oku",            sortOrder: 2, createdAt: "2026-05-01" },
+  { id: "g4", personId: "p1", title: "İngilizce çalış",       sortOrder: 3, createdAt: "2026-05-01" },
+  { id: "g5", personId: "p1", title: "Spor yap",              sortOrder: 4, createdAt: "2026-05-01" },
+  { id: "g6", personId: "p2", title: "Su iç (2L)",            sortOrder: 0, createdAt: "2026-05-01" },
+  { id: "g7", personId: "p2", title: "Şeker tüketme",         sortOrder: 1, createdAt: "2026-05-01" },
+  { id: "g8", personId: "p2", title: "Günlük plan yap",       sortOrder: 2, createdAt: "2026-05-01" },
+  { id: "g9", personId: "p2", title: "Blog yazısı yaz",       sortOrder: 3, createdAt: "2026-05-01" },
 ];
 
 function buildMockChecks(): CheckMap {
@@ -25,12 +29,12 @@ function buildMockChecks(): CheckMap {
   const year  = now.getFullYear();
   const month = now.getMonth();
 
-  ["g1", "g2", "g3"].forEach((goalId) => {
+  ["g1", "g2", "g3", "g4", "g5"].forEach((goalId) => {
     for (let d = 1; d <= now.getDate(); d++) {
       if (Math.random() > 0.4) checks[checkKey(goalId, new Date(year, month, d))] = true;
     }
   });
-  ["g4", "g5"].forEach((goalId) => {
+  ["g6", "g7", "g8", "g9"].forEach((goalId) => {
     for (let d = 1; d <= now.getDate(); d++) {
       if (Math.random() > 0.5) checks[checkKey(goalId, new Date(year, month, d))] = true;
     }
@@ -47,13 +51,14 @@ interface CalendarState {
 }
 
 export interface HabitState {
-  people:        Person[];
+  people:         Person[];
   activePeopleId: string | null;
-  goals:         Goal[];
-  checks:        CheckMap;
-  calendar:      CalendarState;
+  goals:          Goal[];
+  checks:         CheckMap;
+  calendar:       CalendarState;
 
   addPerson:      (name: string) => void;
+  updatePerson:   (id: string, name: string) => void;
   deletePerson:   (id: string) => void;
   setActivePerson:(id: string) => void;
 
@@ -99,6 +104,13 @@ export const useHabitStore = create<HabitState>()(
         };
         set((s) => ({ people: [...s.people, person], activePeopleId: person.id }));
       },
+
+      updatePerson: (id, name) =>
+        set((s) => ({
+          people: s.people.map((p) =>
+            p.id === id ? { ...p, name: name.trim() } : p
+          ),
+        })),
 
       deletePerson: (id) =>
         set((s) => {

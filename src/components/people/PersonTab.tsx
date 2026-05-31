@@ -7,14 +7,15 @@ interface Props {
   id:       string;
   name:     string;
   isActive: boolean;
+  onEdit:   (id: string) => void;
 }
 
-export default function PersonTab({ id, name, isActive }: Props) {
+export default function PersonTab({ id, name, isActive, onEdit }: Props) {
   const { setActivePerson, deletePerson, people } = useHabitStore();
-  const [hovered,    setHovered]    = useState(false);
-  const [longPeek,   setLongPeek]   = useState(false);
+  const [hovered,  setHovered]  = useState(false);
+  const [longPeek, setLongPeek] = useState(false);
   const canDelete  = people.length > 1;
-  const showDelete = canDelete && (hovered || longPeek);
+  const showActions = canDelete && (hovered || longPeek);
 
   return (
     <TouchableOpacity
@@ -33,14 +34,24 @@ export default function PersonTab({ id, name, isActive }: Props) {
         {name}
       </Text>
 
-      {showDelete && (
-        <TouchableOpacity
-          onPress={(e) => { e.stopPropagation?.(); deletePerson(id); }}
-          hitSlop={4}
-          style={styles.deleteBtn}
-        >
-          <Text style={[styles.deleteX, isActive && styles.deleteXActive]}>×</Text>
-        </TouchableOpacity>
+      {showActions && (
+        <View style={styles.actions}>
+          <TouchableOpacity
+            onPress={(e) => { e.stopPropagation?.(); onEdit(id); }}
+            hitSlop={4}
+            style={styles.actionBtn}
+          >
+            <Text style={[styles.editIcon, isActive && styles.editIconActive]}>✎</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            onPress={(e) => { e.stopPropagation?.(); deletePerson(id); }}
+            hitSlop={4}
+            style={styles.actionBtn}
+          >
+            <Text style={[styles.deleteX, isActive && styles.deleteXActive]}>×</Text>
+          </TouchableOpacity>
+        </View>
       )}
     </TouchableOpacity>
   );
@@ -48,36 +59,53 @@ export default function PersonTab({ id, name, isActive }: Props) {
 
 const styles = StyleSheet.create({
   tab: {
-    flexDirection: "row",
-    alignItems: "center",
+    flexDirection:   "row",
+    alignItems:      "center",
     paddingHorizontal: Spacing.md,
     paddingVertical: Spacing.xs,
-    borderRadius: Radius.round,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    borderRadius:    Radius.round,
+    borderWidth:     1,
+    borderColor:     Colors.border,
     backgroundColor: Colors.white,
-    gap: Spacing.xs,
-    marginRight: Spacing.sm,
+    gap:             Spacing.xs,
+    marginRight:     Spacing.sm,
   },
   activeTab: {
     backgroundColor: Colors.black,
-    borderColor: Colors.black,
+    borderColor:     Colors.black,
   },
   name: {
-    fontSize: FontSize.sm,
-    color: Colors.gray600,
+    fontSize:   FontSize.sm,
+    color:      Colors.gray600,
     fontWeight: "500",
-    maxWidth: 90,
+    maxWidth:   90,
   },
   activeName: {
     color: Colors.white,
   },
-  deleteBtn: {
-    marginLeft: 1,
+  actions: {
+    flexDirection: "row",
+    alignItems:    "center",
+    gap:           2,
+  },
+  actionBtn: {
+    width:           18,
+    height:          18,
+    alignItems:      "center",
+    justifyContent:  "center",
+  },
+  editIcon: {
+    fontSize:   13,
+    color:      Colors.gray500,
+    fontWeight: "400",
+    lineHeight: 15,
+  },
+  editIconActive: {
+    color: "#aaa",
   },
   deleteX: {
-    fontSize: 16,
-    color: Colors.danger,
+    fontSize:   16,
+    color:      Colors.danger,
     fontWeight: "400",
     lineHeight: 17,
   },

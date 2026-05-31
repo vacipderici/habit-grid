@@ -29,7 +29,7 @@ export function totalWeeks(year: number, month: number): number {
 }
 
 export function formatMonthYear(year: number, month: number): string {
-  return new Date(year, month, 1).toLocaleString("default", {
+  return new Date(year, month, 1).toLocaleString("tr-TR", {
     month: "long",
     year: "numeric",
   });
@@ -40,7 +40,7 @@ export function dayLabel(date: Date): string {
 }
 
 export function shortDayName(date: Date): string {
-  return date.toLocaleString("default", { weekday: "short" }).slice(0, 2);
+  return date.toLocaleString("tr-TR", { weekday: "short" }).slice(0, 2);
 }
 
 export function checkKey(goalId: string, date: Date): string {

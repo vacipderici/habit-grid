@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { View, StyleSheet } from "react-native";
 import Modal from "../ui/Modal";
 import AppTextInput from "../ui/AppTextInput";
@@ -7,17 +7,28 @@ import { useHabitStore } from "../../store/habitStore";
 import { Spacing } from "../../../constants/theme";
 
 interface Props {
-  visible: boolean;
-  onClose: () => void;
+  visible:        boolean;
+  onClose:        () => void;
+  editingPerson?: { id: string; name: string };
 }
 
-export default function AddPersonModal({ visible, onClose }: Props) {
-  const [name, setName] = useState("");
-  const addPerson = useHabitStore((s) => s.addPerson);
+export default function AddPersonModal({ visible, onClose, editingPerson }: Props) {
+  const [name, setName]     = useState("");
+  const addPerson           = useHabitStore((s) => s.addPerson);
+  const updatePerson        = useHabitStore((s) => s.updatePerson);
+  const isEditing           = !!editingPerson;
 
-  function handleAdd() {
+  useEffect(() => {
+    if (visible) setName(editingPerson?.name ?? "");
+  }, [visible, editingPerson]);
+
+  function handleSubmit() {
     if (!name.trim()) return;
-    addPerson(name.trim());
+    if (isEditing) {
+      updatePerson(editingPerson!.id, name.trim());
+    } else {
+      addPerson(name.trim());
+    }
     setName("");
     onClose();
   }
@@ -28,17 +39,27 @@ export default function AddPersonModal({ visible, onClose }: Props) {
   }
 
   return (
-    <Modal visible={visible} title="Add person" onClose={handleClose}>
+    <Modal
+      visible={visible}
+      title={isEditing ? "Kişiyi Düzenle" : "Kişi Ekle"}
+      onClose={handleClose}
+    >
       <AppTextInput
         value={name}
         onChangeText={setName}
-        placeholder="Name"
-        onSubmitEditing={handleAdd}
+        placeholder="İsim"
+        onSubmitEditing={handleSubmit}
         autoFocus
       />
       <View style={styles.actions}>
-        <Button label="Cancel" variant="ghost" onPress={handleClose} style={styles.btn} />
-        <Button label="Add" variant="primary" onPress={handleAdd} disabled={!name.trim()} style={styles.btn} />
+        <Button label="İptal"  variant="ghost"   onPress={handleClose}  style={styles.btn} />
+        <Button
+          label={isEditing ? "Kaydet" : "Ekle"}
+          variant="primary"
+          onPress={handleSubmit}
+          disabled={!name.trim()}
+          style={styles.btn}
+        />
       </View>
     </Modal>
   );
@@ -47,8 +68,8 @@ export default function AddPersonModal({ visible, onClose }: Props) {
 const styles = StyleSheet.create({
   actions: {
     flexDirection: "row",
-    gap: Spacing.sm,
-    marginTop: Spacing.xs,
+    gap:           Spacing.sm,
+    marginTop:     Spacing.xs,
   },
   btn: {
     flex: 1,

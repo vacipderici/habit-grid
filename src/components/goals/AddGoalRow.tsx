@@ -29,7 +29,7 @@ export default function AddGoalRow() {
         <TextInput
           value={value}
           onChangeText={setValue}
-          placeholder="Habit name…"
+          placeholder="Alışkanlık adı…"
           placeholderTextColor={Colors.gray400}
           autoFocus
           onSubmitEditing={commit}
@@ -47,7 +47,7 @@ export default function AddGoalRow() {
       style={styles.addRow}
       activeOpacity={0.6}
     >
-      <Text style={styles.addText}>+ Add habit</Text>
+      <Text style={styles.addText}>+ Alışkanlık ekle</Text>
     </TouchableOpacity>
   );
 }

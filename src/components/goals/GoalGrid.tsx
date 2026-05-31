@@ -62,8 +62,8 @@ export default function GoalGrid() {
       >
         {goals.length === 0 ? (
           <View style={styles.empty}>
-            <Text style={styles.emptyText}>No habits yet</Text>
-            <Text style={styles.emptyHint}>Tap "+ Add habit" to get started</Text>
+            <Text style={styles.emptyText}>Henüz alışkanlık yok</Text>
+            <Text style={styles.emptyHint}>"+ Alışkanlık ekle" ile başlayın</Text>
           </View>
         ) : (
           goals.map((goal) => (

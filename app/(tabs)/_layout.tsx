@@ -39,9 +39,9 @@ export default function TabsLayout() {
         tabBarIcon: ({ focused }) => <TabDot focused={focused} />,
       }}
     >
-      <Tabs.Screen name="index"    options={{ title: "Habits"   }} />
-      <Tabs.Screen name="stats"    options={{ title: "Stats"    }} />
-      <Tabs.Screen name="settings" options={{ title: "Settings" }} />
+      <Tabs.Screen name="index"    options={{ title: "Alışkanlıklar" }} />
+      <Tabs.Screen name="stats"    options={{ title: "İstatistik"   }} />
+      <Tabs.Screen name="settings" options={{ title: "Ayarlar"      }} />
     </Tabs>
   );
 }
