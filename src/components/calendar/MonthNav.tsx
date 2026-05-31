@@ -35,7 +35,7 @@ export default function MonthNav() {
       <View style={styles.center}>
         <Text style={styles.month}>{monthLabel}</Text>
         {isMobile && weekRangeLabel ? (
-          <Text style={styles.weekRange}>days {weekRangeLabel}</Text>
+          <Text style={styles.weekRange}>{weekRangeLabel}. günler</Text>
         ) : null}
       </View>
 

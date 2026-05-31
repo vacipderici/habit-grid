@@ -62,8 +62,10 @@ export interface HabitState {
   deletePerson:   (id: string) => void;
   setActivePerson:(id: string) => void;
 
-  addGoal:    (title: string) => void;
-  deleteGoal: (id: string) => void;
+  addGoal:      (title: string) => void;
+  deleteGoal:   (id: string) => void;
+  moveGoalUp:   (id: string) => void;
+  moveGoalDown: (id: string) => void;
 
   toggleCheck: (goalId: string, date: Date) => void;
 
@@ -155,6 +157,42 @@ export const useHabitStore = create<HabitState>()(
             if (k.startsWith(id + ":")) delete checks[k];
           });
           return { goals: s.goals.filter((g) => g.id !== id), checks };
+        }),
+
+      moveGoalUp: (id) =>
+        set((s) => {
+          const sorted = s.goals
+            .filter((g) => g.personId === s.activePeopleId)
+            .sort((a, b) => a.sortOrder - b.sortOrder);
+          const idx = sorted.findIndex((g) => g.id === id);
+          if (idx <= 0) return s;
+          const above = sorted[idx - 1];
+          const curr  = sorted[idx];
+          return {
+            goals: s.goals.map((g) => {
+              if (g.id === curr.id)  return { ...g, sortOrder: above.sortOrder };
+              if (g.id === above.id) return { ...g, sortOrder: curr.sortOrder };
+              return g;
+            }),
+          };
+        }),
+
+      moveGoalDown: (id) =>
+        set((s) => {
+          const sorted = s.goals
+            .filter((g) => g.personId === s.activePeopleId)
+            .sort((a, b) => a.sortOrder - b.sortOrder);
+          const idx = sorted.findIndex((g) => g.id === id);
+          if (idx < 0 || idx >= sorted.length - 1) return s;
+          const below = sorted[idx + 1];
+          const curr  = sorted[idx];
+          return {
+            goals: s.goals.map((g) => {
+              if (g.id === curr.id)  return { ...g, sortOrder: below.sortOrder };
+              if (g.id === below.id) return { ...g, sortOrder: curr.sortOrder };
+              return g;
+            }),
+          };
         }),
 
       // ── Checks ───────────────────────────────────────────────────────────

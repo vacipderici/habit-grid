@@ -66,8 +66,14 @@ export default function GoalGrid() {
             <Text style={styles.emptyHint}>"+ Alışkanlık ekle" ile başlayın</Text>
           </View>
         ) : (
-          goals.map((goal) => (
-            <GoalRow key={goal.id} goalId={goal.id} title={goal.title} />
+          goals.map((goal, index) => (
+            <GoalRow
+              key={goal.id}
+              goalId={goal.id}
+              title={goal.title}
+              isFirst={index === 0}
+              isLast={index === goals.length - 1}
+            />
           ))
         )}
 
